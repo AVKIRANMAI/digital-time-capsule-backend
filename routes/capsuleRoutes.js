@@ -34,6 +34,12 @@ router.patch(
   capsuleController.lockCapsule
 );
 
+router.get(
+  "/secret/:id",
+  authMiddleware,
+  capsuleController.getSecretMessage
+);
+
 router.patch(
   "/unlock/:id",
   authMiddleware,

@@ -4,12 +4,12 @@ exports.createCapsule = async (capsuleData) => {
   const { data, error } = await supabase
     .from("capsules")
     .insert([capsuleData])
-    .select();
+    .select()
+    .single(); // 🔥 VERY IMPORTANT
 
   if (error) throw error;
-  return data;
+  return data; // Now returns object, not array
 };
-
 exports.getCapsulesByUser = async (userId) => {
   const { data, error } = await supabase
     .from("capsules")
