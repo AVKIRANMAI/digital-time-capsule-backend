@@ -5,10 +5,7 @@ const aiRoutes = require("./routes/aiRoutes");
 const PORT = process.env.PORT || 5000;
 const cors = require("cors");
 
-app.use(cors({
-  origin: "*",
-  credentials: true
-}));
+
 const authRoutes = require("./routes/authRoutes");
 const capsuleRoutes = require("./routes/capsuleRoutes");
 
